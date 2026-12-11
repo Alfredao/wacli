@@ -1,0 +1,9 @@
+# Control: previous head of this PR (8780dd4) on an unmigrated v0.28.0 store
+
+$ wacli-previous-head --store <tmp>/store2 --read-only --json labels list
+{"success":false,"data":null,"error":"no such column: predefined_id"}
+[exit 1]
+
+$ wacli-pr --store <tmp>/store2 --read-only --json labels list
+{"success":true,"data":{"coverage":"observed_partial","labels":[{"id":"5","name":"Clientes","color":4,"type":"CUSTOM","order_index":1,"active":true,"deleted":false,"updated_at_ms":1765000000001}]},"error":null}
+[exit 0]

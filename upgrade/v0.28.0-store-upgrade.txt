@@ -1,0 +1,49 @@
+# Offline upgrade check: store created by stock wacli v0.28.0, read and migrated by this PR, reopened by v0.28.0
+
+$ sqlite3 <tmp>/store/wacli.db SELECT MAX(version) FROM schema_migrations; SELECT group_concat(name) FROM pragma_table_info('labels');
+46
+id,name,color,type,order_index,active,deleted,updated_at
+[exit 0]
+
+$ sqlite3 wacli.db "INSERT INTO labels ... (3 Lists); INSERT INTO label_associations ... (1 chat in List 5)"
+
+$ wacli-0.28.0 --store <tmp>/store --read-only --json labels list
+{"success":true,"data":{"coverage":"observed_partial","labels":[{"id":"1","name":"‎Unread","color":0,"type":"UNREAD","order_index":0,"active":true,"deleted":false,"updated_at_ms":1765000000000},{"id":"5","name":"Clientes","color":4,"type":"CUSTOM","order_index":1,"active":true,"deleted":false,"updated_at_ms":1765000000001},{"id":"6","name":"Pago","color":3,"type":"PREDEFINED","order_index":2,"active":true,"deleted":false,"updated_at_ms":1765000000002}]},"error":null}
+[exit 0]
+
+$ wacli-pr --store <tmp>/store --read-only --json labels list
+{"success":true,"data":{"coverage":"observed_partial","labels":[{"id":"1","name":"‎Unread","color":0,"type":"UNREAD","order_index":0,"active":true,"deleted":false,"updated_at_ms":1765000000000},{"id":"5","name":"Clientes","color":4,"type":"CUSTOM","order_index":1,"active":true,"deleted":false,"updated_at_ms":1765000000001},{"id":"6","name":"Pago","color":3,"type":"PREDEFINED","order_index":2,"active":true,"deleted":false,"updated_at_ms":1765000000002}]},"error":null}
+[exit 0]
+
+$ wacli-pr --store <tmp>/store --read-only --json labels show --id 5
+{"success":true,"data":{"associations":[{"chat_jid":"15551234567@s.whatsapp.net","updated_at_ms":1765000000003}],"coverage":"observed_partial","label_id":"5"},"error":null}
+[exit 0]
+
+$ sqlite3 <tmp>/store/wacli.db SELECT MAX(version) FROM schema_migrations;
+46
+[exit 0]
+
+$ wacli-pr --store <tmp>/store --json labels list
+{"success":true,"data":{"coverage":"observed_partial","labels":[{"id":"1","name":"‎Unread","color":0,"type":"UNREAD","order_index":0,"active":true,"deleted":false,"updated_at_ms":1765000000000},{"id":"5","name":"Clientes","color":4,"type":"CUSTOM","order_index":1,"active":true,"deleted":false,"updated_at_ms":1765000000001},{"id":"6","name":"Pago","color":3,"type":"PREDEFINED","order_index":2,"active":true,"deleted":false,"updated_at_ms":1765000000002}]},"error":null}
+[exit 0]
+
+$ sqlite3 <tmp>/store/wacli.db SELECT MAX(version) FROM schema_migrations; SELECT group_concat(name) FROM pragma_table_info('labels'); SELECT id, edit_action IS NULL FROM labels ORDER BY id;
+47
+id,name,color,type,order_index,active,deleted,updated_at,edit_action
+1|1
+5|1
+6|1
+[exit 0]
+
+$ wacli-0.28.0 --store <tmp>/store --read-only --json labels list
+{"success":true,"data":{"coverage":"observed_partial","labels":[{"id":"1","name":"‎Unread","color":0,"type":"UNREAD","order_index":0,"active":true,"deleted":false,"updated_at_ms":1765000000000},{"id":"5","name":"Clientes","color":4,"type":"CUSTOM","order_index":1,"active":true,"deleted":false,"updated_at_ms":1765000000001},{"id":"6","name":"Pago","color":3,"type":"PREDEFINED","order_index":2,"active":true,"deleted":false,"updated_at_ms":1765000000002}]},"error":null}
+[exit 0]
+
+$ wacli-0.28.0 --store <tmp>/store --json labels show --id 5
+{"success":true,"data":{"associations":[{"chat_jid":"15551234567@s.whatsapp.net","updated_at_ms":1765000000003}],"coverage":"observed_partial","label_id":"5"},"error":null}
+[exit 0]
+
+$ sqlite3 <tmp>/store/wacli.db SELECT MAX(version) FROM schema_migrations;
+47
+[exit 0]
+
